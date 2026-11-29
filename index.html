@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12"><title>FALCON USER PRO</title>
+<style>
+:root{--bg:#090b12;--panel:#121725;--line:#283247;--muted:#9ba8bd;--white:#f5f7ff;--pink:#ff315d;--cyan:#31e8df;--green:#38d996;--red:#ff7185;--gold:#f3c66b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#35203b 0,transparent 38%),radial-gradient(ellipse at 0 40%,#102b38 0,transparent 30%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh;padding:20px}
+main{max-width:980px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 22px}.brand{font-weight:950;font-size:22px;letter-spacing:.5px}.brand b{color:var(--pink)}.pill{font-size:12px;border:1px solid #3b455b;color:#cbd4e5;padding:6px 10px;border-radius:99px}
+.hero{text-align:center;padding:20px 8px 24px}.emblem{font-size:42px;filter:drop-shadow(0 0 16px #ff315d55)}h1{font-size:clamp(27px,5vw,42px);margin:5px 0 8px;letter-spacing:-1px}.grad{background:linear-gradient(90deg,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:var(--muted);font-size:14px}
+.panel{background:linear-gradient(145deg,#171e2d,#101521);border:1px solid var(--line);border-radius:20px;padding:19px;margin:14px 0;box-shadow:0 15px 50px #0004}
+h2{font-size:17px;margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+label{display:block;color:#b5c0d2;font-size:12px;margin:0 0 7px}select,input{width:100%;border:1px solid #344057;background:#0b101a;color:var(--white);padding:12px;border-radius:12px;font:inherit;outline:none}select:focus,input:focus{border-color:var(--cyan)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(100deg,var(--pink),#d92783);color:white;font-weight:800;font:inherit;cursor:pointer}button.alt{background:#252e40;border:1px solid #3a4760}button:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{padding:12px;border-radius:13px;background:#0b111c;border:1px solid #263147;text-align:center}.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}.progress{height:8px;background:#252d3d;border-radius:99px;overflow:hidden;margin:13px 0 7px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .2s}.hint{font-size:12px;color:var(--muted);line-height:1.8}
+.notice{border:1px solid #725c2e;background:#292316;color:#f4dda4;border-radius:14px;padding:13px;font-size:12px;line-height:1.8;margin-top:14px}
+.list{display:grid;gap:8px;max-height:460px;overflow:auto}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#0b111b;border:1px solid #273247;border-radius:12px;flex-wrap:wrap}.uname{font:800 16px ui-monospace,monospace;direction:ltr;unicode-bidi:isolate}.status{font-size:11px;padding:5px 9px;border-radius:99px;background:#273044;color:#c7d1e2}.status.free{background:#12382e;color:#8df0c2}.status.taken{background:#401f2a;color:#ff9eae}.status.unknown{background:#3b321e;color:#f4d88b}.rowbtn{display:flex;gap:6px}.rowbtn button{font-size:11px;padding:7px 9px}.empty{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px}
+footer{text-align:center;color:#768399;font-size:11px;padding:15px}
+@media(max-width:520px){body{padding:12px}.panel{padding:14px}.stats{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.item{align-items:flex-start}.rowbtn{width:100%}}
+</style></head>
+<body><main>
+<div class="top"><div class="brand">🦅 FALCON <b>USER PRO</b></div><div class="pill">نسخة تجريبية خاصة</div></div>
+<header class="hero"><div class="emblem">＠</div><h1>مولّد اليوزرات <span class="grad">الذكي</span></h1><div class="sub">أنشئ قوائم ثلاثية ورباعية ونظّم نتائج التحقق في مكان واحد</div></header>
+<section class="panel">
+<h2>⚙️ إعداد التوليد</h2>
+<div class="grid">
+<div><label for="length">طول اليوزر</label><select id="length"><option value="3">ثلاثي</option><option value="4" selected>رباعي</option></select></div>
+<div><label for="kind">نوع الأحرف</label><select id="kind"><option value="mix">حروف + أرقام</option><option value="letters">حروف فقط</option><option value="digits">أرقام فقط</option><option value="symbol">حروف مع _ أو .</option></select></div>
+<div><label for="amount">عدد اليوزرات</label><select id="amount"><option>10</option><option>25</option><option selected>100</option></select></div>
+<div><label for="starts">يبدأ بـ (اختياري)</label><input id="starts" maxlength="3" placeholder="مثال: x"></div>
+</div>
+<div class="actions"><button id="generate">✦ توليد اليوزرات</button><button class="alt" id="clear">مسح القائمة</button></div>
+</section>
+<section class="panel">
+<h2>📊 لوحة النتائج</h2>
+<div class="stats">
+<div class="stat"><strong id="total">0</strong><span>إجمالي</span></div>
+<div class="stat"><strong id="free" style="color:var(--green)">0</strong><span>معلّم كمتاح</span></div>
+<div class="stat"><strong id="taken" style="color:var(--red)">0</strong><span>معلّم كمحجوز</span></div>
+<div class="stat"><strong id="unknown" style="color:var(--gold)">0</strong><span>غير مؤكد</span></div>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div><div class="hint" id="progressText">بانتظار إنشاء القائمة.</div>
+<div class="actions"><button class="alt" id="copyFree">نسخ المتاح المعلّم</button><button class="alt" id="copyAll">نسخ الكل</button><button class="alt" id="export">تصدير TXT</button></div>
+</section>
+<section class="panel">
+<h2>🔎 قائمة اليوزرات</h2><div id="results" class="list"><div class="empty">ولّد قائمة لتظهر اليوزرات هنا.</div></div>
+</section>
+<div class="notice"><b>تنبيه حول الفحص الآلي:</b> هذه النسخة لا تستطيع تأكيد توفر اسم TikTok تلقائيًا. لا توفر تيك توك واجهة عامة موثوقة لفحص قابلية حجز أسماء المستخدمين، كما أن وجود صفحة أو عدم ظهورها لا يثبت أن الاسم متاح. لذلك لا نعرض نتائج مزيفة. استخدم «افتح تيك توك» للتحقق من الاسم داخل إعدادات تعديل اسم المستخدم، ثم علّمه يدويًا كمتاح أو محجوز. لا تدخل كلمة مرورك هنا.</div>
+<footer>FALCON USER PRO · Prototype · يعمل محليًا على جهازك</footer>
+</main>
+<script>
+const $=x=>document.getElementById(x);let rows=[];
+const rand=s=>s[Math.floor(Math.random()*s.length)];
+function generateName(n,kind,prefix){
+ let pool=kind==='letters'?'abcdefghijklmnopqrstuvwxyz':kind==='digits'?'0123456789':'abcdefghijklmnopqrstuvwxyz0123456789';
+ let out=prefix.slice(0,n);while(out.length<n)out+=rand(pool);
+ if(kind==='symbol'&&n>=3&&Math.random()<.35){let p=1+Math.floor(Math.random()*(out.length-1));out=out.slice(0,p)+(Math.random()<.5?'_':'.')+out.slice(p);out=out.slice(0,n)}
+ return out;
+}
+function update(){
+ $('total').textContent=rows.length;$('free').textContent=rows.filter(x=>x.state==='free').length;$('taken').textContent=rows.filter(x=>x.state==='taken').length;$('unknown').textContent=rows.filter(x=>!x.state).length;
+}
+function render(){
+ const root=$('results');root.innerHTML='';
+ if(!rows.length){root.innerHTML='<div class="empty">لا توجد نتائج.</div>';update();return}
+ rows.forEach((r,i)=>{
+  const el=document.createElement('div');el.className='item';
+  const n=document.createElement('span');n.className='uname';n.textContent='@'+r.name;
+  const s=document.createElement('span');s.className='status '+(r.state||'unknown');s.textContent=r.state==='free'?'متاح (تأكيد يدوي)':r.state==='taken'?'محجوز (تأكيد يدوي)':'غير مؤكد';
+  const btns=document.createElement('div');btns.className='rowbtn';
+  const open=document.createElement('button');open.textContent='افتح تيك توك';open.onclick=()=>window.open('https://www.tiktok.com/@'+encodeURIComponent(r.name),'_blank','noopener');
+  const yes=document.createElement('button');yes.className='alt';yes.textContent='متاح';yes.onclick=()=>{r.state='free';render()};
+  const no=document.createElement('button');no.className='alt';no.textContent='محجوز';no.onclick=()=>{r.state='taken';render()};
+  const reset=document.createElement('button');reset.className='alt';reset.textContent='إلغاء';reset.onclick=()=>{r.state='';render()};
+  btns.append(open,yes,no,reset);el.append(n,s,btns);root.append(el);
+ });update();
+}
+$('generate').onclick=()=>{
+ let n=+$('length').value,count=+$('amount').value,kind=$('kind').value,prefix=$('starts').value.toLowerCase().replace(/[^a-z0-9]/g,'');
+ if(prefix.length>=n){alert('البداية يجب أن تكون أقصر من طول اليوزر');return}
+ let set=new Set(),tries=0;while(set.size<count&&tries<15000){set.add(generateName(n,kind,prefix));tries++}
+ rows=[...set].map(name=>({name,state:''}));$('bar').style.width='0%';$('progressText').textContent='تم توليد '+rows.length+' اسم. حالة التوفر غير مؤكدة حتى تتحقق منها في تيك توك.';render();
+};
+$('clear').onclick=()=>{rows=[];$('bar').style.width='0%';$('progressText').textContent='تم مسح القائمة.';render()};
+function copy(list){let text=list.join('\n');if(!text){alert('لا توجد أسماء لنسخها');return}navigator.clipboard?.writeText(text).then(()=>alert('تم النسخ')).catch(()=>alert('تعذر النسخ من هذا المتصفح'))}
+$('copyFree').onclick=()=>copy(rows.filter(x=>x.state==='free').map(x=>x.name));
+$('copyAll').onclick=()=>copy(rows.map(x=>x.name));
+$('export').onclick=()=>{let blob=new Blob([rows.map(x=>x.name+'\t'+(x.state||'غير مؤكد')).join('\n')],{type:'text/plain;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='falcon-usernames.txt';a.click();URL.revokeObjectURL(a.href)};
+render();
+</script></body></html>
